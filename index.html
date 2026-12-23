@@ -2,14 +2,118 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>صفحتي الأولى</title>
-<style>body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;color:#222}.card{background:#fff;padding:40px;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.1);text-align:center;max-width:480px}h1{color:#1f6feb}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أكواد الباكج الذهبي</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;background:#f3f5f9;margin:0;padding:16px;color:#1d2330}
+.sales{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}
+.box{flex:1;background:#fff;border-radius:12px;padding:14px 12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.box .lbl{font-size:14px;color:#4a5568;margin-bottom:6px}
+.box .amt{font-size:22px;font-weight:bold;color:#1e3a5f;direction:ltr}
+details{background:#fff;border-radius:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+summary{cursor:pointer;list-style:none;text-align:center;padding:14px 16px}
+summary::-webkit-details-marker{display:none}
+.sname{font-size:18px;font-weight:bold;display:block}
+.chev{display:block;font-size:16px;color:#2b6cb0;transition:transform .2s;margin-top:4px}
+details[open] .chev{transform:rotate(180deg)}
+.wrap{padding:0 12px 12px}
+input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cfd6e2;border-radius:8px;font-size:15px;margin:4px 0 8px}
+.card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 6px;border-bottom:1px solid #eef0f4}
+.card:last-child{border-bottom:0}
+.left{display:flex;align-items:center;gap:12px}
+.num{color:#8a93a3;font-size:13px;min-width:30px}
+.code{font-size:21px;font-weight:bold;letter-spacing:2px;direction:ltr}
+button{background:#2b6cb0;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:15px;cursor:pointer;white-space:nowrap}
+button.copied{background:#8a8f98}
+.hidden{display:none}
+.btns{display:flex;align-items:center;gap:6px}
+button.undo{background:#fff;color:#b42318;border:1px solid #e3b5b0;padding:8px 10px;font-size:13px}
+</style>
 </head>
 <body>
-<div class="card">
-<h1>مرحباً بك في صفحتي</h1>
-<p>هذه صفحة ويب بسيطة مستضافة على GitHub Pages.</p>
+<div class="sales">
+  <div class="box"><div class="lbl">مبيعات اليوم</div><div class="amt" id="t_sum">0 د.ع</div></div>
+  <div class="box"><div class="lbl">مبيعات الأمس</div><div class="amt" id="y_sum">0 د.ع</div></div>
 </div>
+<details><summary><span class="sname">فئة 5 كتب</span><span class="chev">▼</span></summary><div class="wrap"><input id="q_b5" placeholder="ابحث عن كود..." inputmode="numeric"><div id="list_b5"></div></div></details>
+<details><summary><span class="sname">فئة 10 كتب</span><span class="chev">▼</span></summary><div class="wrap"><input id="q_b10" placeholder="ابحث عن كود..." inputmode="numeric"><div id="list_b10"></div></div></details>
+<details><summary><span class="sname">فئة 20 كتاب</span><span class="chev">▼</span></summary><div class="wrap"><input id="q_b20" placeholder="ابحث عن كود..." inputmode="numeric"><div id="list_b20"></div></div></details>
+<script>
+const TEMPLATE = "تم تأكيد اشتراكك في الباكج الذهبي ✅\n\n1️⃣ ادخل على المنصة:👇\nhttps://bhaaworld.com/certificate/register.php\n2️⃣ سجّل اسمك الثلاثي ورقم هاتفك\n3️⃣ دخّل كود التفعيل:\n🔑 {CODE}\n4️⃣ حمّل الكتب بشكل مباشر\n\n🔴🔴🔴ملاحظة مهمة جدا استخدم نفس هذا رقم الواتساب عند التسجيل🔴🔴🔴\n\nمع تغير الكود في في الرسالة";
+const GROUPS = [{"key": "b5", "title": "فئة 5 كتب", "price": 10000, "codes": ["2913", "8119", "6435", "4390", "1574", "2664", "9958", "7020", "8747", "8723", "6402", "2117", "2089", "7000", "2242", "2078", "2416", "3051", "6093", "9114", "9377", "1646", "2847", "4080", "5813", "6730", "1912", "2275", "2351", "8849", "4520", "1333", "3224", "9609", "7638", "7711", "1619", "9036", "1524", "4044", "5630", "5619", "5811", "5789", "7075", "2768", "2927", "8995", "4761", "1042", "2134", "4235", "3904", "5895", "5402", "5059", "6394", "0475", "6637", "2641", "3241", "3487", "0119", "0676", "0208", "2695", "1369", "2736", "7254", "6097", "6413", "5998", "7280", "1581", "4845", "5395", "2022", "5477", "9732", "2944", "0921", "5815", "7158", "8467", "9961", "1243", "5247", "1441", "7591", "1609", "4179", "0616", "2425", "0818", "6549", "5114", "6772", "3995", "5504", "0860"]}, {"key": "b10", "title": "فئة 10 كتب", "price": 15000, "codes": ["8283", "8104", "0619", "7823", "6293", "7881", "6822", "4847", "1201", "3028", "5715", "3579", "4764", "8021", "1607", "7306", "0726", "4281", "4340", "9781", "5527", "3942", "6222", "0055", "2753", "6055", "0229", "9184", "9242", "0420", "1501", "8915", "5292", "7962", "0904", "3429", "2400", "6367", "4972", "8617", "9503", "8346", "7276", "2639", "2985", "7345", "9689", "8962", "3436", "7789", "1045", "7163", "8657", "9146", "8881", "4378", "4791", "3076", "2456", "8841", "7284", "7034", "4497", "8987", "9416", "9569", "3503", "4560", "5389", "3778", "7705", "8864", "4547", "1343", "3065", "1648", "9343", "5580", "7167", "9008", "9093", "1060", "5071", "5687", "3231", "6956", "4722", "3017", "6143", "0716", "1314", "4351", "3037", "6962", "7646", "5443", "3094", "2347", "7924", "5400"]}, {"key": "b20", "title": "فئة 20 كتاب", "price": 25000, "codes": ["6982", "7165", "6384", "6034", "4964", "6223", "3852", "6556", "4039", "2763", "1863", "6577", "4201", "6234", "6451", "1855", "5307", "7119", "9886", "5645", "5904", "7298", "6976", "7382", "3790", "7308", "9370", "3394", "1944", "6256", "4779", "6716", "8042", "0089", "3947", "7120", "6391", "5748", "2262", "6719", "9690", "3911", "8175", "2201", "7505", "1706", "0051", "0115", "9838", "3443", "1929", "0847", "9891", "5741", "0951", "2115", "2519", "1894", "2451", "8764", "7414", "6444", "9482", "3860", "6023", "6505", "6974", "0545", "6319", "5663", "1773", "4671", "9018", "5525", "4656", "9782", "3022", "7256", "8699", "0135", "4556", "9383", "2153", "5938", "7617", "7993", "6544", "6483", "0402", "1500", "4989", "8172", "5991", "7367", "7003", "5909", "8465", "7524", "6767", "0300"]}];
+const STORE = "bhaa_copy_log_v3";
+let log = {};
+try { log = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) { log = {}; }
+const pad = n => String(n).padStart(2, "0");
+const dayKey = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const TODAY = dayKey(new Date());
+const YEST = dayKey(new Date(Date.now() - 86400000));
+const nf = n => n.toLocaleString("en-US") + " د.ع";
+function message(code) { return TEMPLATE.split("{CODE}").join(code); }
+function saveLog() { try { localStorage.setItem(STORE, JSON.stringify(log)); } catch (e) {} }
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove(); return ok;
+  }
+}
+const undoBtns = {};
+function paintButton(key, btn) {
+  const done = !!log[key];
+  btn.classList.toggle("copied", done);
+  btn.textContent = done ? "تم النسخ ✅" : "نسخ الرسالة";
+  const u = undoBtns[key];
+  if (u) u.classList.toggle("hidden", !done);
+}
+function renderStats() {
+  let tsum = 0, ysum = 0;
+  for (const g of GROUPS) {
+    for (const c of g.codes) {
+      const e = log[g.key + ":" + c];
+      if (!e) continue;
+      if (e.d === TODAY) tsum += g.price;
+      else if (e.d === YEST) ysum += g.price;
+    }
+  }
+  document.getElementById("t_sum").textContent = nf(tsum);
+  document.getElementById("y_sum").textContent = nf(ysum);
+}
+for (const g of GROUPS) {
+  const list = document.getElementById("list_" + g.key);
+  g.codes.forEach((code, i) => {
+    const key = g.key + ":" + code;
+    const card = document.createElement("div"); card.className = "card"; card.dataset.code = code;
+    const left = document.createElement("div"); left.className = "left";
+    const num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
+    const c = document.createElement("span"); c.className = "code"; c.textContent = code;
+    left.append(num, c);
+    const btn = document.createElement("button");
+    paintButton(key, btn);
+    btn.addEventListener("click", async () => {
+      const ok = await copyText(message(code));
+      if (!ok) { btn.textContent = "تعذّر النسخ"; setTimeout(() => paintButton(key, btn), 1500); return; }
+      if (!log[key]) { log[key] = { g: g.key, d: TODAY }; saveLog(); }
+      paintButton(key, btn);
+      renderStats();
+    });
+    const undo = document.createElement("button"); undo.className = "undo hidden"; undo.textContent = "إلغاء النسخ";
+    undo.addEventListener("click", () => {
+      delete log[key]; saveLog(); paintButton(key, btn); renderStats();
+    });
+    undoBtns[key] = undo;
+    const btns = document.createElement("div"); btns.className = "btns"; btns.append(undo, btn);
+    card.append(left, btns);
+    list.appendChild(card);
+  });
+  document.getElementById("q_" + g.key).addEventListener("input", e => {
+    const v = e.target.value.trim();
+    list.querySelectorAll(".card").forEach(card => card.classList.toggle("hidden", v !== "" && !card.dataset.code.includes(v)));
+  });
+}
+renderStats();
+</script>
 </body>
 </html>
