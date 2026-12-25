@@ -81,11 +81,22 @@ function renderStats() {
   document.getElementById("t_sum").textContent = nf(tsum);
   document.getElementById("y_sum").textContent = nf(ysum);
 }
+// ترتيب: غير المنسوخ أولاً (بترتيبه الأصلي)، ثم المنسوخ في الأسفل
+function sortList(g) {
+  const list = document.getElementById("list_" + g.key);
+  const cards = [...list.querySelectorAll(".card")];
+  cards.sort((a, b) => {
+    const ca = !!log[g.key + ":" + a.dataset.code];
+    const cb = !!log[g.key + ":" + b.dataset.code];
+    return (ca - cb) || (Number(a.dataset.idx) - Number(b.dataset.idx));
+  });
+  cards.forEach(c => list.appendChild(c));
+}
 for (const g of GROUPS) {
   const list = document.getElementById("list_" + g.key);
   g.codes.forEach((code, i) => {
     const key = g.key + ":" + code;
-    const card = document.createElement("div"); card.className = "card"; card.dataset.code = code;
+    const card = document.createElement("div"); card.className = "card"; card.dataset.code = code; card.dataset.idx = i;
     const left = document.createElement("div"); left.className = "left";
     const num = document.createElement("span"); num.className = "num"; num.textContent = i + 1;
     const c = document.createElement("span"); c.className = "code"; c.textContent = code;
@@ -98,16 +109,19 @@ for (const g of GROUPS) {
       if (!log[key]) { log[key] = { g: g.key, d: TODAY }; saveLog(); }
       paintButton(key, btn);
       renderStats();
+      sortList(g);
     });
     const undo = document.createElement("button"); undo.className = "undo hidden"; undo.textContent = "إلغاء النسخ";
     undo.addEventListener("click", () => {
       delete log[key]; saveLog(); paintButton(key, btn); renderStats();
+      sortList(g);
     });
     undoBtns[key] = undo;
     const btns = document.createElement("div"); btns.className = "btns"; btns.append(undo, btn);
     card.append(left, btns);
     list.appendChild(card);
   });
+  sortList(g);
   document.getElementById("q_" + g.key).addEventListener("input", e => {
     const v = e.target.value.trim();
     list.querySelectorAll(".card").forEach(card => card.classList.toggle("hidden", v !== "" && !card.dataset.code.includes(v)));
